@@ -670,7 +670,7 @@ footer{border-top:0}
 /* 3D: до / после */
 .lab-grid{display:grid;grid-template-columns:minmax(0,min(520px,46vw)) 1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .ba{position:relative;aspect-ratio:var(--ar,1100/1392);border-radius:22px;overflow:hidden;border:1px solid var(--line-2);background:#111;box-shadow:0 40px 100px rgba(0,0,0,.55);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba img,.ba video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba-top{clip-path:inset(0 0 0 var(--p))}
 .ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:rgba(242,242,245,.9);box-shadow:0 0 18px rgba(242,242,245,.5)}
 .ba-knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;background:rgba(14,14,16,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(242,242,245,.7);color:var(--g6);cursor:ew-resize;transition:transform .3s var(--ease)}
@@ -814,7 +814,7 @@ footer{border-top:0}
     <nav class="nav" id="nav">
       <span class="nav-pill" id="navPill"></span>
       <a href="#works" data-i18n="nav_works">Works</a>
-      <a href="#lab">3D</a>
+      <a href="#lab" data-i18n="nav_lab">Breakdown</a>
       <a href="#process" data-i18n="nav_process">Process</a>
       <a href="#emertool" data-i18n="nav_tool">Tool</a>
       <a href="#about" data-i18n="nav_about">About</a>
@@ -832,7 +832,7 @@ footer{border-top:0}
 </header>
 <div id="mnav">
   <a href="#works"><span data-i18n="nav_works">Works</span><span class="mono">01</span></a>
-  <a href="#lab"><span>3D</span><span class="mono">02</span></a>
+  <a href="#lab"><span data-i18n="nav_lab">Breakdown</span><span class="mono">02</span></a>
   <a href="#process"><span data-i18n="nav_process">Process</span><span class="mono">03</span></a>
   <a href="#emertool"><span data-i18n="nav_tool">Tool</span><span class="mono">04</span></a>
   <a href="#about"><span data-i18n="nav_about">About</span><span class="mono">05</span></a>
@@ -933,14 +933,15 @@ footer{border-top:0}
   <div class="wrap">
     <div class="s-head">
       <div>
-        <div class="s-label mono rv"><i>02</i><span>3D</span></div>
-        <h2 class="rv" data-i18n="title_lab">Shape<br><span class="dim">to render</span></h2>
+        <div class="s-label mono rv"><i>02</i><span data-i18n="nav_lab">Breakdown</span></div>
+        <h2 class="rv" data-i18n="title_lab">Before<br><span class="dim">→ after</span></h2>
       </div>
       <p class="s-aside rv" data-i18n="desc_lab">Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.</p>
     </div>
     <div class="lab-tabs rv" role="tablist">
       <button class="lab-tab on" role="tab" aria-selected="true" aria-controls="lab-1"><span class="mono">01</span><span data-i18n="lab_tab_1">Object</span></button>
       <button class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-2"><span class="mono">02</span><span data-i18n="lab_tab_2">Scene</span></button>
+      <button class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-3"><span class="mono">03</span><span data-i18n="lab_tab_3">Motion</span></button>
     </div>
     <div class="lab-grid" id="lab-1" role="tabpanel">
       <figure class="ba rv" style="--p:50%">
@@ -950,7 +951,7 @@ footer{border-top:0}
         <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
       </figure>
       <div class="lab-info rv">
-        <span class="mono lab-n">01 / 02</span>
+        <span class="mono lab-n">01 / 03</span>
         <h3 data-i18n="lab_1_t">Kerosene lantern</h3>
         <p data-i18n="lab_1_d">Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.</p>
         <dl class="lab-meta">
@@ -968,7 +969,7 @@ footer{border-top:0}
         <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
       </figure>
       <div class="lab-info rv">
-        <span class="mono lab-n">02 / 02</span>
+        <span class="mono lab-n">02 / 03</span>
         <h3 data-i18n="lab_2_t">Forest · WW2</h3>
         <p data-i18n="lab_2_d">Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.</p>
         <dl class="lab-meta">
@@ -976,6 +977,24 @@ footer{border-top:0}
           <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="lab_2_stage">Scene assembly, light, volumetrics, render</dd></div>
         </dl>
         <button class="btn btn-ghost lab-full" data-full="lab-forest-final.jpg"><span data-i18n="lab_full">Final render</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="lab-grid wide" id="lab-3" role="tabpanel" hidden>
+      <figure class="ba ba-vid rv" style="--p:50%;--ar:16/9">
+        <video muted loop playsinline preload="none" poster="ruf-before.jpg" data-src="ruf-before.mp4"></video>
+        <video class="ba-top" muted loop playsinline preload="none" poster="ruf-after.jpg" data-src="ruf-after.mp4"></video>
+        <span class="ba-tag mono l" data-i18n="lab_raw">Raw</span><span class="ba-tag mono r" data-i18n="lab_final">Final</span>
+        <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
+      </figure>
+      <div class="lab-info rv">
+        <span class="mono lab-n">03 / 03</span>
+        <h3>Roof Cars · BMW E46</h3>
+        <p data-i18n="lab_3_d">Graphics for a car vlog: a listing mock-up with the price drop, an animated speedometer, cash and a meme insert with the hands. Motion in After Effects, edit and sound in Premiere Pro.</p>
+        <dl class="lab-meta">
+          <div><dt class="mono" data-i18n="lab_soft">Software</dt><dd>After Effects · Premiere Pro</dd></div>
+          <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="lab_3_stage">Motion graphics, compositing, edit, sound design</dd></div>
+        </dl>
+        <a class="btn btn-ghost lab-full" href="https://www.youtube.com/watch?v=gjepoikhITE" target="_blank" rel="noopener"><span data-i18n="lab_watch">Watch the video</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -1298,8 +1317,8 @@ en:{
   port_vlog_new_t:"Latest Cinematic Vlog",port_vlog_new_d:"New journey, new vibes, new edit.",
   port_short_sterile1_t:"Plastic surgery clinic — Italy",port_short_sterile1_d:"Educational content. Typography, 3D tissue visuals, compositing.",
   port_short_sterile2_t:"Clinic — beauty line",port_short_sterile2_d:"Second visual system for the same client. Neon graphics, before and after.",
-  title_lab:"Shape<br><span class='dim'>to render</span>",desc_lab:"Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.",lab_before:"Clay",lab_after:"Render",lab_1_t:"Kerosene lantern",lab_1_d:"Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.",lab_soft:"Software",lab_stage:"Stages",lab_1_stage:"Modeling, materials, light, render",
-  lab_full:"Final render",lab_tab_1:"Object",lab_tab_2:"Scene",
+  title_lab:"Before<br><span class='dim'>→ after</span>",desc_lab:"Drag the handle: on the left — raw footage or bare geometry, on the right — the finished result.",lab_before:"Clay",lab_after:"Render",lab_1_t:"Kerosene lantern",lab_1_d:"Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.",lab_soft:"Software",lab_stage:"Stages",lab_1_stage:"Modeling, materials, light, render",
+  lab_full:"Final render",nav_lab:"Breakdown",lab_tab_3:"Motion",lab_raw:"Raw",lab_final:"Final",lab_watch:"Watch the video",lab_3_d:"Graphics for a car vlog: a listing mock-up with the price drop, an animated speedometer, cash and a meme insert with the hands. Motion in After Effects, edit and sound in Premiere Pro.",lab_3_stage:"Motion graphics, compositing, edit, sound design",lab_tab_1:"Object",lab_tab_2:"Scene",
   lab_2_t:"Forest · WW2",lab_2_d:"Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.",lab_2_stage:"Scene assembly, light, volumetrics, render",
   sect_process:"Process",title_process:"One person,<br><span class='dim'>full pipeline</span>",
   desc_process:"No hand-offs between five contractors: the idea, the animation and the sound come from one place.",
@@ -1353,8 +1372,8 @@ ru:{
   port_vlog_new_t:"Свежий влог",port_vlog_new_d:"Новая поездка, крутой вайб и удержание внимания.",
   port_short_sterile1_t:"Клиника пластической хирургии — Италия",port_short_sterile1_d:"Образовательный контент. Типографика, 3D-визуализация тканей, композитинг.",
   port_short_sterile2_t:"Клиника — бьюти-линия",port_short_sterile2_d:"Вторая визуальная система того же клиента. Неоновая графика, до и после.",
-  title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потяни ползунок: слева — чистая геометрия, справа — материалы, свет и Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Керосиновая лампа",lab_1_d:"Hard-surface модель с нуля: каждая деталь, проволока и шов. Потёртый металл, стекло и драматичный низкий свет.",lab_soft:"Софт",lab_stage:"Этапы",lab_1_stage:"Моделинг, материалы, свет, рендер",
-  lab_full:"Финальный рендер",lab_tab_1:"Объект",lab_tab_2:"Сцена",
+  title_lab:"Было<br><span class='dim'>→ стало</span>",desc_lab:"Потяни ползунок: слева — исходник или чистая геометрия, справа — готовый результат.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Керосиновая лампа",lab_1_d:"Hard-surface модель с нуля: каждая деталь, проволока и шов. Потёртый металл, стекло и драматичный низкий свет.",lab_soft:"Софт",lab_stage:"Этапы",lab_1_stage:"Моделинг, материалы, свет, рендер",
+  lab_full:"Финальный рендер",nav_lab:"Разбор",lab_tab_3:"Моушн",lab_raw:"Исходник",lab_final:"Финал",lab_watch:"Смотреть ролик",lab_3_d:"Графика для автовлога: мокап объявления со снижением цены, анимированный спидометр, деньги и мемная вставка с руками. Моушн в After Effects, монтаж и звук — в Premiere Pro.",lab_3_stage:"Моушн-графика, композ, монтаж, саунд-дизайн",lab_tab_1:"Объект",lab_tab_2:"Сцена",
   lab_2_t:"Лес · WW2",lab_2_d:"Перебивка для документального YouTube-ролика о Второй мировой. Сборка сцены, объёмный туман с лучами, пыль в свете и каска как главный акцент.",lab_2_stage:"Сборка сцены, свет, объёмы, рендер",
   sect_process:"Процесс",title_process:"Один человек —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачи между пятью подрядчиками: идея, анимация и звук делаются в одних руках.",
@@ -1408,8 +1427,8 @@ uk:{
   port_vlog_new_t:"Свіжий влог",port_vlog_new_d:"Нова поїздка, крутий вайб та утримання уваги.",
   port_short_sterile1_t:"Клініка пластичної хірургії — Італія",port_short_sterile1_d:"Освітній контент. Типографіка, 3D-візуалізація тканин, композитинг.",
   port_short_sterile2_t:"Клініка — бʼюті-лінія",port_short_sterile2_d:"Друга візуальна система того ж клієнта. Неонова графіка, до і після.",
-  title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потягни повзунок: зліва — чиста геометрія, справа — матеріали, світло та Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Гасова лампа",lab_1_d:"Hard-surface модель з нуля: кожна деталь, дріт і шов. Потертий метал, скло та драматичне низьке світло.",lab_soft:"Софт",lab_stage:"Етапи",lab_1_stage:"Моделінг, матеріали, світло, рендер",
-  lab_full:"Фінальний рендер",lab_tab_1:"Обʼєкт",lab_tab_2:"Сцена",
+  title_lab:"Було<br><span class='dim'>→ стало</span>",desc_lab:"Потягни повзунок: зліва — вихідник або чиста геометрія, справа — готовий результат.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Гасова лампа",lab_1_d:"Hard-surface модель з нуля: кожна деталь, дріт і шов. Потертий метал, скло та драматичне низьке світло.",lab_soft:"Софт",lab_stage:"Етапи",lab_1_stage:"Моделінг, матеріали, світло, рендер",
+  lab_full:"Фінальний рендер",nav_lab:"Розбір",lab_tab_3:"Моушн",lab_raw:"Вихідник",lab_final:"Фінал",lab_watch:"Дивитися ролик",lab_3_d:"Графіка для автовлогу: мокап оголошення зі зниженням ціни, анімований спідометр, гроші та мемна вставка з руками. Моушн в After Effects, монтаж і звук — у Premiere Pro.",lab_3_stage:"Моушн-графіка, композ, монтаж, саунд-дизайн",lab_tab_1:"Обʼєкт",lab_tab_2:"Сцена",
   lab_2_t:"Ліс · WW2",lab_2_d:"Перебивка для документального YouTube-ролика про Другу світову. Збірка сцени, обʼємний туман із променями, пил у світлі та каска як головний акцент.",lab_2_stage:"Збірка сцени, світло, обʼєми, рендер",
   sect_process:"Процес",title_process:"Одна людина —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачі між пʼятьма підрядниками: ідея, анімація та звук робляться в одних руках.",
@@ -2369,7 +2388,24 @@ document.querySelectorAll('.ba').forEach(ba => {
       panel.hidden = !on; panel.classList.toggle('show', on);
       if (on) panel.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
     });
+    vidCheck();
   }));
+  // видео до/после: грузим только при открытии вкладки, держим синхронно, пауза вне экрана
+  const vba = document.querySelector('.ba-vid'), vids = vba ? [...vba.querySelectorAll('video')] : [];
+  let seen = false, timer = 0;
+  const sync = () => { const [a, b] = vids; if (!a.paused && Math.abs(a.currentTime - b.currentTime) > .05) b.currentTime = a.currentTime; };
+  const play = () => {
+    vids.forEach(v => { if (v.readyState === 0 && v.preload !== 'auto') { v.preload = 'auto'; if (!v.getAttribute('src')) v.src = v.dataset.src; v.load(); } });
+    Promise.all(vids.map(v => v.readyState >= 3 ? 0 : new Promise(r => v.addEventListener('canplay', r, {once:true})))).then(() => {
+      if (!seen || vba.closest('[hidden]')) return;
+      vids[1].currentTime = vids[0].currentTime;
+      vids.forEach(v => v.play().catch(() => {}));
+      clearInterval(timer); timer = setInterval(sync, 400);
+    });
+  };
+  const stop = () => { vids.forEach(v => v.pause()); clearInterval(timer); };
+  function vidCheck() { if (!vba) return; (seen && !vba.closest('[hidden]')) ? play() : stop(); }
+  if (vba) new IntersectionObserver(es => { seen = es[0].isIntersecting; vidCheck(); }, {threshold:.25}).observe(vba);
 }
 {
   const lb = document.getElementById('lb');
