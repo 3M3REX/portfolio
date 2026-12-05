@@ -758,6 +758,11 @@ footer{border-top:0}
 .v-list button.on .tc{background:var(--g6);color:var(--g0);border-color:var(--g6)}
 .v-list button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--p,0)*100%);background:var(--g6);transition:width .25s linear}
 </style>
+<script>
+/* аналитика: ?nocount — не считать это устройство, ?count — снова считать */
+(function(){try{var q=new URLSearchParams(location.search);if(q.has('nocount'))localStorage.setItem('skipgc','t');if(q.has('count'))localStorage.removeItem('skipgc');}catch(e){}})();
+</script>
+<script data-goatcounter="https://emerex.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="lock">
 
@@ -2394,6 +2399,26 @@ document.querySelectorAll('.ba').forEach(ba => {
     document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => { lb.querySelector('img').src = b.dataset.full; lb.showModal(); }));
     lb.addEventListener('click', () => lb.close());
   }
+}
+// аналитика: события
+{
+  const gc = (name, title) => { try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: name, title: title || name, event: true}); } catch (e) {} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a,button,article.work'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (h.startsWith('mailto:')) return gc('contact-email');
+    if (h.includes('t.me/')) return gc('contact-telegram');
+    if (h === '#contact') return gc('contact-cta');
+    if (a.matches('article.work')) { const w = WORKS[+a.dataset.i]; return gc('work-' + (w ? w.k : a.dataset.i), w ? (w.tag || w.k) : ''); }
+    if (a.matches('.lab-tab')) return gc('tab-' + a.getAttribute('aria-controls'));
+    if (a.matches('.lab-full')) return gc('final-render-' + (a.dataset.full || '').replace(/\?.*/, ''));
+    if (h.includes('youtube.com/watch') && a.closest('#motion')) return gc('motion-watch-video');
+    if (a.matches('[data-lang]')) return gc('lang-' + a.dataset.lang);
+  }, true);
+  document.querySelectorAll('.ba').forEach(ba => {
+    const id = ba.closest('#motion') ? 'motion' : (ba.closest('.lab-grid') || {}).id || 'lab';
+    ba.addEventListener('pointerdown', () => gc('slider-' + id), {once: true});
+  });
 }
 </script>
 </body>
