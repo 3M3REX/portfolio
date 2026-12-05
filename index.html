@@ -667,6 +667,23 @@ footer{border-top:0}
 .toolkit .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .toolkit .chips span{display:flex;align-items:center;justify-content:center;text-align:center;height:44px;padding:0 10px;margin:0}
 @media (max-width:720px){.toolkit .chips{grid-template-columns:1fr 1fr}}
+/* сроки */
+.terms{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;align-items:center;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.terms>.mono{color:var(--g4);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.terms-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.terms-row div{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(35,35,39,.35)}
+.terms-row b{display:block;font-family:var(--f-display);font-size:22px;font-weight:600;color:var(--g6);margin-bottom:4px}
+.terms-row span{color:var(--t2);font-size:13.5px}
+.terms small{grid-column:2;color:var(--g4);font-size:12.5px}
+@media (max-width:720px){.terms{grid-template-columns:1fr}.terms-row{grid-template-columns:1fr}.terms small{grid-column:1}}
+/* кейс: вертикальное видео рядом с текстом */
+.c-stage{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.c-stage .c-video{width:calc(min(78vh,760px) * 9 / 16)}
+.c-stage .c-cols{grid-template-columns:1fr;padding:0;gap:44px;position:sticky;top:100px}
+.c-video.v916{aspect-ratio:9/16}
+.c-video.v916 video{height:100%;object-fit:cover}
+.c-video.solo{width:calc(min(78vh,760px) * 9 / 16);margin-inline:auto}
+@media (max-width:860px){.c-stage{grid-template-columns:1fr}.c-stage .c-video{width:min(100%,420px);margin-inline:auto}.c-stage .c-cols{position:static}.c-video.solo{width:min(100%,420px)}}
 /* «Работал с» */
 .clients{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;padding-bottom:clamp(34px,4vw,54px);margin-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--line)}
 .cl-label{color:var(--g4)}
@@ -790,7 +807,7 @@ footer{border-top:0}
   <div class="hero-light"></div>
   <div class="wrap hero-meta mono hero-in">
     <div class="role"><span data-i18n="meta_role">Motion &amp; Graphic Designer</span><br><span class="dim" data-i18n="meta_since">In industry since 2020</span></div>
-    <div class="open"><span class="dot"></span><span data-i18n="hero_badge">Open to full-time roles</span></div>
+    <div class="open"><span class="dot"></span><span data-i18n="hero_badge">Open for new projects</span></div>
   </div>
 
   <div class="giant" aria-hidden="true">
@@ -1012,6 +1029,15 @@ footer{border-top:0}
       </div>
     </div>
     <div class="svc-grid" id="svcGrid"></div>
+    <div class="terms rv">
+      <span class="mono" data-i18n="terms_l">Turnaround</span>
+      <div class="terms-row">
+        <div><b data-i18n="terms_1v">1–2 days</b><span data-i18n="terms_1">Shorts, Reels, simple edits</span></div>
+        <div><b data-i18n="terms_2v">~1 week</b><span data-i18n="terms_2">Complex ad creative with 3D</span></div>
+        <div><b data-i18n="terms_3v">1–2 weeks</b><span data-i18n="terms_3">YouTube video, depending on complexity</span></div>
+      </div>
+      <small data-i18n="terms_n">Exact timing after the brief.</small>
+    </div>
     <div class="toolkit rv">
       <span class="mono" data-i18n="toolkit">Toolkit</span>
       <div class="chips"><span>After Effects</span><span>Premiere Pro</span><span>Blender 3D</span><span>Photoshop</span><span>Kinetic Typography</span><span>Sound Design</span><span>Compositing</span><span>AI + UGC</span></div>
@@ -1043,7 +1069,7 @@ footer{border-top:0}
       <div>
         <div class="s-label mono rv"><i>07</i><span data-i18n="nav_contact">Contact</span></div>
         <h2 class="rv" data-i18n="cta_title">Let's work<br><span class="dim">together</span><span class="star">✦</span></h2>
-        <p class="cta-desc rv" data-i18n="cta_desc">Open to full-time roles in motion design. Send a brief, a vacancy or just a reference you like.</p>
+        <p class="cta-desc rv" data-i18n="cta_desc">Taking on freelance projects — ad creatives, motion, 3D and YouTube. Send a brief or just a reference you like.</p>
         <a href="mailto:3mer.motion@gmail.com" class="btn btn-light rv"><span data-i18n="btn_write">Write to me</span><svg class="ico"><use href="#i-right"/></svg></a>
       </div>
       <div class="contacts rv">
@@ -1154,7 +1180,7 @@ const T = {
 en:{
   nav_works:"Works",nav_process:"Process",nav_tool:"Tool",nav_about:"About",nav_services:"Services",nav_contact:"Contact",
   meta_role:"Motion &amp; Graphic Designer",meta_since:"In industry since 2020",
-  hero_badge:"Open to full-time roles",hello:"Hello, I'm EMEREX",
+  hero_badge:"Open for new projects",hello:"Hello, I'm EMEREX",
   hero_title:"Storyboard<br><span class='dim'>to Final Render</span>",
   hero_desc:"Motion designer, 6 years. I take a project end to end — storyboard, motion, 3D, edit and sound. Product and ad creatives for fintech and app clients.",
   btn_works:"Explore Works",btn_start:"Get in Touch",reel_label:"Showreel 2026",
@@ -1200,13 +1226,13 @@ en:{
   shorts_title:"Viral Shorts &amp; TikToks",shorts_desc:"High-energy pacing, viral sound design, and interactive captions built to skyrocket your social media presence on Reels, Shorts, and TikTok.",
   toolkit:"Toolkit",
   cta_title:"Let's work<br><span class='dim'>together</span><span class='star'>✦</span>",
-  cta_desc:"Open to full-time roles in motion design. Send a brief, a vacancy or just a reference you like.",
+  cta_desc:"Taking on freelance projects — ad creatives, motion, 3D and YouTube. Send a brief or just a reference you like.",
   btn_write:"Write to me",footer_text:"© 2026 EMEREX. All rights reserved.",back_top:"Back to top ↑"
 },
 ru:{
   nav_works:"Работы",nav_process:"Процесс",nav_tool:"Плагин",nav_about:"Обо мне",nav_services:"Услуги",nav_contact:"Связаться",
   meta_role:"Моушн и графический дизайнер",meta_since:"В индустрии с 2020 года",
-  hero_badge:"Открыт к предложениям о работе",hello:"Привет, я EMEREX",
+  hero_badge:"Открыт к новым проектам",hello:"Привет, я EMEREX",
   hero_title:"От идеи<br><span class='dim'>до рендера</span>",
   hero_desc:"Моушн-дизайнер, 6 лет. Веду проект целиком — раскадровка, моушн, 3D, монтаж и звук. Продуктовые и рекламные креативы для финтеха и приложений.",
   btn_works:"Смотреть работы",btn_start:"Связаться",reel_label:"Шоурил 2026",
@@ -1252,13 +1278,13 @@ ru:{
   shorts_title:"Вирусные Shorts и TikTok",shorts_desc:"Динамичный темп, трендовый звук и цепляющие субтитры для максимального удержания и быстрого залёта коротких видео в рекомендации.",
   toolkit:"Инструменты",
   cta_title:"Давай работать<br><span class='dim'>вместе</span><span class='star'>✦</span>",
-  cta_desc:"Открыт к full-time позициям в моушн-дизайне. Пришли бриф, вакансию или просто референс, который нравится.",
+  cta_desc:"Беру проекты — рекламные креативы, моушн, 3D и YouTube. Пришли бриф или просто референс, который нравится.",
   btn_write:"Написать",footer_text:"© 2026 EMEREX. Все права защищены.",back_top:"Наверх ↑"
 },
 uk:{
   nav_works:"Роботи",nav_process:"Процес",nav_tool:"Плагін",nav_about:"Про мене",nav_services:"Послуги",nav_contact:"Зв'язатися",
   meta_role:"Моушн та графічний дизайнер",meta_since:"В індустрії з 2020 року",
-  hero_badge:"Відкритий до пропозицій про роботу",hello:"Привіт, я EMEREX",
+  hero_badge:"Відкритий до нових проєктів",hello:"Привіт, я EMEREX",
   hero_title:"Від ідеї<br><span class='dim'>до рендеру</span>",
   hero_desc:"Моушн-дизайнер, 6 років. Веду проект повністю — розкадровка, моушн, 3D, монтаж та звук. Продуктові та рекламні креативи для фінтеху та застосунків.",
   btn_works:"Дивитись роботи",btn_start:"Зв'язатися",reel_label:"Шоурил 2026",
@@ -1304,7 +1330,7 @@ uk:{
   shorts_title:"Вірусні Shorts та TikTok",shorts_desc:"Динамічний темп, трендові звуки та чіпкі субтитри для максимального утримання та швидкого зальоту коротких відео в рекомендації.",
   toolkit:"Інструменти",
   cta_title:"Працюймо<br><span class='dim'>разом</span><span class='star'>✦</span>",
-  cta_desc:"Відкритий до full-time позицій у моушн-дизайні. Надішли бриф, вакансію або просто референс, який подобається.",
+  cta_desc:"Беру проєкти — рекламні креативи, моушн, 3D та YouTube. Надішли бриф або просто референс, який подобається.",
   btn_write:"Написати",footer_text:"© 2026 EMEREX. Всі права захищені.",back_top:"Нагору ↑"
 }};
 
@@ -1315,7 +1341,7 @@ Object.assign(T.en,{
   p3_d:"Products, scenes and environments in Blender — light, materials, then composited into the shot.",
   p4_d:"Cutting the project: assembly, a hook in the first seconds, pacing on the beat, inserts.",
   p5_d:"Sound design and mix: whooshes, hits, music edit — so every movement is heard.",
-  svc_link:"See works",
+  svc_link:"See works",terms_l:"Turnaround",terms_1v:"1–2 days",terms_1:"Shorts, Reels, simple edits",terms_2v:"~1 week",terms_2:"Complex ad creative with 3D",terms_3v:"1–2 weeks",terms_3:"YouTube video, depending on complexity",terms_n:"Exact timing after the brief.",
   s_motion_t:"Motion Graphics",s_motion_d:"UI animation, kinetic typography, infographics and logo reveals — motion that explains the product.",
   s_ads_t:"Ad Creatives",s_ads_d:"Full-cycle ads for fintech and apps: storyboard, motion, 3D, edit and sound. Concepts iterated against CTR and conversion.",
   s_3d_t:"3D & Compositing",s_3d_d:"Products and scenes in Blender: environment, light and materials, composited into live footage or UI.",
@@ -1329,7 +1355,7 @@ Object.assign(T.ru,{
   p3_d:"Продукты, сцены и окружение в Blender — свет, материалы и композитинг в кадр.",
   p4_d:"Нарезка проекта: сборка, хук в первые секунды, темп под бит, вставки.",
   p5_d:"Саунд-дизайн и сведение: вушы, удары, монтаж музыки — чтобы каждое движение было слышно.",
-  svc_link:"Смотреть работы",
+  svc_link:"Смотреть работы",terms_l:"Сроки",terms_1v:"1–2 дня",terms_1:"Shorts, Reels, простой монтаж",terms_2v:"~1 неделя",terms_2:"Сложный рекламный креатив с 3D",terms_3v:"1–2 недели",terms_3:"YouTube-ролик, зависит от сложности",terms_n:"Точный срок — после брифа.",
   s_motion_t:"Моушн-графика",s_motion_d:"Анимация интерфейсов, кинетическая типографика, инфографика и логотипы — моушн, который объясняет продукт.",
   s_ads_t:"Рекламные креативы",s_ads_d:"Реклама полного цикла для финтеха и приложений: раскадровка, моушн, 3D, монтаж и звук. Концепции дорабатываются по CTR и конверсии.",
   s_3d_t:"3D и композитинг",s_3d_d:"Продукты и сцены в Blender: окружение, свет и материалы, композитинг в живое видео или интерфейс.",
@@ -1343,7 +1369,7 @@ Object.assign(T.uk,{
   p3_d:"Продукти, сцени й оточення в Blender — світло, матеріали та композитинг у кадр.",
   p4_d:"Нарізка проекту: збірка, хук у перші секунди, темп під біт, вставки.",
   p5_d:"Саунд-дизайн і зведення: вуші, удари, монтаж музики — щоб кожен рух було чути.",
-  svc_link:"Дивитись роботи",
+  svc_link:"Дивитись роботи",terms_l:"Терміни",terms_1v:"1–2 дні",terms_1:"Shorts, Reels, простий монтаж",terms_2v:"~1 тиждень",terms_2:"Складний рекламний креатив з 3D",terms_3v:"1–2 тижні",terms_3:"YouTube-ролик, залежить від складності",terms_n:"Точний термін — після брифу.",
   s_motion_t:"Моушн-графіка",s_motion_d:"Анімація інтерфейсів, кінетична типографіка, інфографіка та логотипи — моушн, що пояснює продукт.",
   s_ads_t:"Рекламні креативи",s_ads_d:"Реклама повного циклу для фінтеху та застосунків: розкадровка, моушн, 3D, монтаж і звук. Концепції допрацьовуються за CTR та конверсією.",
   s_3d_t:"3D та композитинг",s_3d_d:"Продукти й сцени в Blender: оточення, світло й матеріали, композитинг у живе відео чи інтерфейс.",
@@ -1965,7 +1991,7 @@ function splitWords(root){
 const CASE_KEYS = Object.keys(CASES);
 function renderCase(k){
   const c = CASES[k], n = CASE_KEYS.indexOf(k), next = CASE_KEYS[(n+1) % CASE_KEYS.length];
-  const vid = (src, poster) => `<div class="c-video rv" style="--bg:url('${A(poster)}')"><video src="${A(src)}" poster="${A(poster)}" controls muted loop playsinline preload="metadata"></video></div>`;
+  const vid = (src, poster, cls="") => `<div class="c-video v916 ${cls} rv" style="--bg:url('${A(poster)}')"><video src="${A(src)}" poster="${A(poster)}" controls muted loop playsinline preload="metadata"></video></div>`;
   $('#caseCount').textContent = `${t('case_label')} ${String(n+1).padStart(2,'0')} / ${String(CASE_KEYS.length).padStart(2,'0')}`;
   $('#caseBody').innerHTML = `
     <div class="c-hero">
@@ -1977,12 +2003,14 @@ function renderCase(k){
         <div><small class="mono">${t('case_role')}</small><span>${t(k+'_r')}</span></div>
       </div>
     </div>
+    <div class="c-stage">
     ${vid(c.v, c.poster)}
     <div class="c-cols">
       <div class="rv"><h3>${t('case_task')}</h3><p>${t(k+'_task')}</p></div>
       <div class="rv"><h3>${t('case_done')}</h3><ul class="c-list">${t(k+'_done').map((d,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span>${d}</li>`).join('')}</ul></div>
     </div>
-    ${c.v2 ? `<div class="c-sub rv"><h3>${t(k+'_v2')}</h3></div>${vid(c.v2, c.poster2)}` : ''}
+    </div>
+    ${c.v2 ? `<div class="c-sub rv" style="margin-top:clamp(60px,8vw,100px)"><h3>${t(k+'_v2')}</h3></div>${vid(c.v2, c.poster2, 'solo')}` : ''}
     <div class="c-next rv" data-next="${next}">
       <div><small class="mono">${t('case_next')}</small><strong>${t(next+'_t')}</strong></div>
       <span class="circ"><svg class="ico"><use href="#i-right"/></svg></span>
