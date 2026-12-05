@@ -693,11 +693,18 @@ footer{border-top:0}
 .lb img{max-width:92vw;max-height:92vh;border-radius:16px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
 .lb-x{position:fixed;top:20px;right:20px;color:var(--g6);border:1px solid var(--line-2);cursor:pointer}
 @keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.lab-grid.wide{grid-template-columns:1fr;gap:34px;margin-top:clamp(70px,9vw,120px)}
+.lab-tabs{display:inline-flex;gap:4px;padding:4px;margin-bottom:clamp(26px,3.5vw,40px);border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.02)}
+.lab-tab{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:0;background:none;color:var(--g4);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:color .3s,background .3s}
+.lab-tab .mono{font-size:10.5px;opacity:.7}
+.lab-tab:hover{color:var(--g6)}
+.lab-tab.on{background:var(--g6);color:#0e0e10}
+.lab-tab:focus-visible{outline:2px solid var(--g6);outline-offset:2px}
+.lab-grid[hidden]{display:none}
+.lab-grid.show{animation:labIn .55s var(--ease-out)}
+@keyframes labIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lab-grid.wide{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
 .lab-grid.wide .ba{max-width:none;width:100%}
-.lab-grid.wide .lab-info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
-.lab-grid.wide .lab-meta{margin-top:0}
-@media (max-width:860px){.lab-grid.wide .lab-info{grid-template-columns:1fr;gap:10px}.lab-grid.wide .lab-meta{margin-top:20px}}
+@media (max-width:860px){.lab-grid.wide{grid-template-columns:1fr}}
 /* сроки */
 .terms{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;align-items:center;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 .terms>.mono{color:var(--g4);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
@@ -931,7 +938,11 @@ footer{border-top:0}
       </div>
       <p class="s-aside rv" data-i18n="desc_lab">Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.</p>
     </div>
-    <div class="lab-grid">
+    <div class="lab-tabs rv" role="tablist">
+      <button class="lab-tab on" role="tab" aria-selected="true" aria-controls="lab-1"><span class="mono">01</span><span data-i18n="lab_tab_1">Object</span></button>
+      <button class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-2"><span class="mono">02</span><span data-i18n="lab_tab_2">Scene</span></button>
+    </div>
+    <div class="lab-grid" id="lab-1" role="tabpanel">
       <figure class="ba rv" style="--p:50%">
         <img src="lab-lantern-clay.jpg?v=2" alt="Clay" width="1100" height="1392" draggable="false" loading="lazy">
         <img class="ba-top" src="lab-lantern-render.jpg?v=2" alt="Render" width="1100" height="1392" draggable="false" loading="lazy">
@@ -949,7 +960,7 @@ footer{border-top:0}
         <button class="btn btn-ghost lab-full" data-full="lab-lantern-final.jpg?v=2"><span data-i18n="lab_full">Final render</span><svg class="ico"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
-    <div class="lab-grid wide">
+    <div class="lab-grid wide" id="lab-2" role="tabpanel" hidden>
       <figure class="ba rv" style="--p:50%;--ar:16/9">
         <img src="lab-forest-clay.jpg?v=4" alt="Clay" width="1600" height="900" draggable="false" loading="lazy">
         <img class="ba-top" src="lab-forest-render.jpg?v=2" alt="Render" width="1600" height="900" draggable="false" loading="lazy">
@@ -957,18 +968,14 @@ footer{border-top:0}
         <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
       </figure>
       <div class="lab-info rv">
-        <div>
-          <span class="mono lab-n">02 / 02</span>
-          <h3 data-i18n="lab_2_t">Forest · WW2</h3>
-          <p data-i18n="lab_2_d">Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.</p>
-        </div>
-        <div>
-          <dl class="lab-meta">
-            <div><dt class="mono" data-i18n="lab_soft">Software</dt><dd>Blender · Cycles</dd></div>
-            <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="lab_2_stage">Scene assembly, light, volumetrics, render</dd></div>
-          </dl>
-          <button class="btn btn-ghost lab-full" data-full="lab-forest-final.jpg"><span data-i18n="lab_full">Final render</span><svg class="ico"><use href="#i-arrow"/></svg></button>
-        </div>
+        <span class="mono lab-n">02 / 02</span>
+        <h3 data-i18n="lab_2_t">Forest · WW2</h3>
+        <p data-i18n="lab_2_d">Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.</p>
+        <dl class="lab-meta">
+          <div><dt class="mono" data-i18n="lab_soft">Software</dt><dd>Blender · Cycles</dd></div>
+          <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="lab_2_stage">Scene assembly, light, volumetrics, render</dd></div>
+        </dl>
+        <button class="btn btn-ghost lab-full" data-full="lab-forest-final.jpg"><span data-i18n="lab_full">Final render</span><svg class="ico"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </div>
@@ -1292,7 +1299,7 @@ en:{
   port_short_sterile1_t:"Plastic surgery clinic — Italy",port_short_sterile1_d:"Educational content. Typography, 3D tissue visuals, compositing.",
   port_short_sterile2_t:"Clinic — beauty line",port_short_sterile2_d:"Second visual system for the same client. Neon graphics, before and after.",
   title_lab:"Shape<br><span class='dim'>to render</span>",desc_lab:"Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.",lab_before:"Clay",lab_after:"Render",lab_1_t:"Kerosene lantern",lab_1_d:"Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.",lab_soft:"Software",lab_stage:"Stages",lab_1_stage:"Modeling, materials, light, render",
-  lab_full:"Final render",
+  lab_full:"Final render",lab_tab_1:"Object",lab_tab_2:"Scene",
   lab_2_t:"Forest · WW2",lab_2_d:"Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.",lab_2_stage:"Scene assembly, light, volumetrics, render",
   sect_process:"Process",title_process:"One person,<br><span class='dim'>full pipeline</span>",
   desc_process:"No hand-offs between five contractors: the idea, the animation and the sound come from one place.",
@@ -1347,7 +1354,7 @@ ru:{
   port_short_sterile1_t:"Клиника пластической хирургии — Италия",port_short_sterile1_d:"Образовательный контент. Типографика, 3D-визуализация тканей, композитинг.",
   port_short_sterile2_t:"Клиника — бьюти-линия",port_short_sterile2_d:"Вторая визуальная система того же клиента. Неоновая графика, до и после.",
   title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потяни ползунок: слева — чистая геометрия, справа — материалы, свет и Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Керосиновая лампа",lab_1_d:"Hard-surface модель с нуля: каждая деталь, проволока и шов. Потёртый металл, стекло и драматичный низкий свет.",lab_soft:"Софт",lab_stage:"Этапы",lab_1_stage:"Моделинг, материалы, свет, рендер",
-  lab_full:"Финальный рендер",
+  lab_full:"Финальный рендер",lab_tab_1:"Объект",lab_tab_2:"Сцена",
   lab_2_t:"Лес · WW2",lab_2_d:"Перебивка для документального YouTube-ролика о Второй мировой. Сборка сцены, объёмный туман с лучами, пыль в свете и каска как главный акцент.",lab_2_stage:"Сборка сцены, свет, объёмы, рендер",
   sect_process:"Процесс",title_process:"Один человек —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачи между пятью подрядчиками: идея, анимация и звук делаются в одних руках.",
@@ -1402,7 +1409,7 @@ uk:{
   port_short_sterile1_t:"Клініка пластичної хірургії — Італія",port_short_sterile1_d:"Освітній контент. Типографіка, 3D-візуалізація тканин, композитинг.",
   port_short_sterile2_t:"Клініка — бʼюті-лінія",port_short_sterile2_d:"Друга візуальна система того ж клієнта. Неонова графіка, до і після.",
   title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потягни повзунок: зліва — чиста геометрія, справа — матеріали, світло та Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Гасова лампа",lab_1_d:"Hard-surface модель з нуля: кожна деталь, дріт і шов. Потертий метал, скло та драматичне низьке світло.",lab_soft:"Софт",lab_stage:"Етапи",lab_1_stage:"Моделінг, матеріали, світло, рендер",
-  lab_full:"Фінальний рендер",
+  lab_full:"Фінальний рендер",lab_tab_1:"Обʼєкт",lab_tab_2:"Сцена",
   lab_2_t:"Ліс · WW2",lab_2_d:"Перебивка для документального YouTube-ролика про Другу світову. Збірка сцени, обʼємний туман із променями, пил у світлі та каска як головний акцент.",lab_2_stage:"Збірка сцени, світло, обʼєми, рендер",
   sect_process:"Процес",title_process:"Одна людина —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачі між пʼятьма підрядниками: ідея, анімація та звук робляться в одних руках.",
@@ -2353,6 +2360,17 @@ document.querySelectorAll('.ba').forEach(ba => {
   };
   new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(hint, 500); } }), {threshold:.5}).observe(ba);
 });
+{
+  const tabs = [...document.querySelectorAll('.lab-tab')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(o => {
+      const on = o === t, panel = document.getElementById(o.getAttribute('aria-controls'));
+      o.classList.toggle('on', on); o.setAttribute('aria-selected', on);
+      panel.hidden = !on; panel.classList.toggle('show', on);
+      if (on) panel.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+    });
+  }));
+}
 {
   const lb = document.getElementById('lb');
   if (lb) {
