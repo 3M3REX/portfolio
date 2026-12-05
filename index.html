@@ -669,7 +669,7 @@ footer{border-top:0}
 @media (max-width:720px){.toolkit .chips{grid-template-columns:1fr 1fr}}
 /* 3D: до / после */
 .lab-grid{display:grid;grid-template-columns:minmax(0,min(520px,46vw)) 1fr;gap:clamp(30px,6vw,90px);align-items:center}
-.ba{position:relative;aspect-ratio:1100/1392;border-radius:22px;overflow:hidden;border:1px solid var(--line-2);background:#111;box-shadow:0 40px 100px rgba(0,0,0,.55);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ba{position:relative;aspect-ratio:var(--ar,1100/1392);border-radius:22px;overflow:hidden;border:1px solid var(--line-2);background:#111;box-shadow:0 40px 100px rgba(0,0,0,.55);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba-top{clip-path:inset(0 0 0 var(--p))}
 .ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:rgba(242,242,245,.9);box-shadow:0 0 18px rgba(242,242,245,.5)}
@@ -693,6 +693,11 @@ footer{border-top:0}
 .lb img{max-width:92vw;max-height:92vh;border-radius:16px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
 .lb-x{position:fixed;top:20px;right:20px;color:var(--g6);border:1px solid var(--line-2);cursor:pointer}
 @keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.lab-grid.wide{grid-template-columns:1fr;gap:34px;margin-top:clamp(70px,9vw,120px)}
+.lab-grid.wide .ba{max-width:none;width:100%}
+.lab-grid.wide .lab-info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.lab-grid.wide .lab-meta{margin-top:0}
+@media (max-width:860px){.lab-grid.wide .lab-info{grid-template-columns:1fr;gap:10px}.lab-grid.wide .lab-meta{margin-top:20px}}
 /* сроки */
 .terms{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;align-items:center;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 .terms>.mono{color:var(--g4);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
@@ -927,22 +932,43 @@ footer{border-top:0}
       <p class="s-aside rv" data-i18n="desc_lab">Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.</p>
     </div>
     <div class="lab-grid">
-      <figure class="ba rv" id="ba" style="--p:50%">
+      <figure class="ba rv" style="--p:50%">
         <img src="lab-lantern-clay.jpg?v=2" alt="Clay" width="1100" height="1392" draggable="false" loading="lazy">
         <img class="ba-top" src="lab-lantern-render.jpg?v=2" alt="Render" width="1100" height="1392" draggable="false" loading="lazy">
         <span class="ba-tag mono l" data-i18n="lab_before">Clay</span><span class="ba-tag mono r" data-i18n="lab_after">Render</span>
         <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
       </figure>
       <div class="lab-info rv">
-        <span class="mono lab-n">01 / 01</span>
+        <span class="mono lab-n">01 / 02</span>
         <h3 data-i18n="lab_1_t">Kerosene lantern</h3>
         <p data-i18n="lab_1_d">Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.</p>
         <dl class="lab-meta">
           <div><dt class="mono" data-i18n="lab_soft">Software</dt><dd>Blender · Cycles</dd></div>
-          <div><dt class="mono" data-i18n="lab_poly">Geometry</dt><dd data-i18n="lab_1_poly">246K triangles</dd></div>
           <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="lab_1_stage">Modeling, materials, light, render</dd></div>
         </dl>
         <button class="btn btn-ghost lab-full" data-full="lab-lantern-final.jpg?v=2"><span data-i18n="lab_full">Final render</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="lab-grid wide">
+      <figure class="ba rv" style="--p:50%;--ar:16/9">
+        <img src="lab-forest-clay.jpg" alt="Clay" width="1600" height="900" draggable="false" loading="lazy">
+        <img class="ba-top" src="lab-forest-render.jpg" alt="Render" width="1600" height="900" draggable="false" loading="lazy">
+        <span class="ba-tag mono l" data-i18n="lab_before">Clay</span><span class="ba-tag mono r" data-i18n="lab_after">Render</span>
+        <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
+      </figure>
+      <div class="lab-info rv">
+        <div>
+          <span class="mono lab-n">02 / 02</span>
+          <h3 data-i18n="lab_2_t">Forest · WW2</h3>
+          <p data-i18n="lab_2_d">Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.</p>
+        </div>
+        <div>
+          <dl class="lab-meta">
+            <div><dt class="mono" data-i18n="lab_soft">Software</dt><dd>Blender · Cycles</dd></div>
+            <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="lab_2_stage">Scene assembly, light, volumetrics, render</dd></div>
+          </dl>
+          <button class="btn btn-ghost lab-full" data-full="lab-forest-final.jpg"><span data-i18n="lab_full">Final render</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
     </div>
   </div>
@@ -1265,8 +1291,9 @@ en:{
   port_vlog_new_t:"Latest Cinematic Vlog",port_vlog_new_d:"New journey, new vibes, new edit.",
   port_short_sterile1_t:"Plastic surgery clinic — Italy",port_short_sterile1_d:"Educational content. Typography, 3D tissue visuals, compositing.",
   port_short_sterile2_t:"Clinic — beauty line",port_short_sterile2_d:"Second visual system for the same client. Neon graphics, before and after.",
-  title_lab:"Shape<br><span class='dim'>to render</span>",desc_lab:"Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.",lab_before:"Clay",lab_after:"Render",lab_1_t:"Kerosene lantern",lab_1_d:"Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.",lab_soft:"Software",lab_poly:"Geometry",lab_1_poly:"246K triangles",lab_stage:"Stages",lab_1_stage:"Modeling, materials, light, render",
+  title_lab:"Shape<br><span class='dim'>to render</span>",desc_lab:"Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.",lab_before:"Clay",lab_after:"Render",lab_1_t:"Kerosene lantern",lab_1_d:"Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.",lab_soft:"Software",lab_stage:"Stages",lab_1_stage:"Modeling, materials, light, render",
   lab_full:"Final render",
+  lab_2_t:"Forest · WW2",lab_2_d:"Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.",lab_2_stage:"Scene assembly, light, volumetrics, render",
   sect_process:"Process",title_process:"One person,<br><span class='dim'>full pipeline</span>",
   desc_process:"No hand-offs between five contractors: the idea, the animation and the sound come from one place.",
   p1_t:"Storyboard",p1_d:"Idea, script and frames. We agree on the look before the first keyframe.",
@@ -1319,8 +1346,9 @@ ru:{
   port_vlog_new_t:"Свежий влог",port_vlog_new_d:"Новая поездка, крутой вайб и удержание внимания.",
   port_short_sterile1_t:"Клиника пластической хирургии — Италия",port_short_sterile1_d:"Образовательный контент. Типографика, 3D-визуализация тканей, композитинг.",
   port_short_sterile2_t:"Клиника — бьюти-линия",port_short_sterile2_d:"Вторая визуальная система того же клиента. Неоновая графика, до и после.",
-  title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потяни ползунок: слева — чистая геометрия, справа — материалы, свет и Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Керосиновая лампа",lab_1_d:"Hard-surface модель с нуля: каждая деталь, проволока и шов. Потёртый металл, стекло и драматичный низкий свет.",lab_soft:"Софт",lab_poly:"Геометрия",lab_1_poly:"246 тыс. треугольников",lab_stage:"Этапы",lab_1_stage:"Моделинг, материалы, свет, рендер",
+  title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потяни ползунок: слева — чистая геометрия, справа — материалы, свет и Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Керосиновая лампа",lab_1_d:"Hard-surface модель с нуля: каждая деталь, проволока и шов. Потёртый металл, стекло и драматичный низкий свет.",lab_soft:"Софт",lab_stage:"Этапы",lab_1_stage:"Моделинг, материалы, свет, рендер",
   lab_full:"Финальный рендер",
+  lab_2_t:"Лес · WW2",lab_2_d:"Перебивка для документального YouTube-ролика о Второй мировой. Сборка сцены, объёмный туман с лучами, пыль в свете и каска как главный акцент.",lab_2_stage:"Сборка сцены, свет, объёмы, рендер",
   sect_process:"Процесс",title_process:"Один человек —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачи между пятью подрядчиками: идея, анимация и звук делаются в одних руках.",
   p1_t:"Раскадровка",p1_d:"Идея, сценарий и кадры. Согласуем визуал до первого ключа.",
@@ -1373,8 +1401,9 @@ uk:{
   port_vlog_new_t:"Свіжий влог",port_vlog_new_d:"Нова поїздка, крутий вайб та утримання уваги.",
   port_short_sterile1_t:"Клініка пластичної хірургії — Італія",port_short_sterile1_d:"Освітній контент. Типографіка, 3D-візуалізація тканин, композитинг.",
   port_short_sterile2_t:"Клініка — бʼюті-лінія",port_short_sterile2_d:"Друга візуальна система того ж клієнта. Неонова графіка, до і після.",
-  title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потягни повзунок: зліва — чиста геометрія, справа — матеріали, світло та Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Гасова лампа",lab_1_d:"Hard-surface модель з нуля: кожна деталь, дріт і шов. Потертий метал, скло та драматичне низьке світло.",lab_soft:"Софт",lab_poly:"Геометрія",lab_1_poly:"246 тис. трикутників",lab_stage:"Етапи",lab_1_stage:"Моделінг, матеріали, світло, рендер",
+  title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потягни повзунок: зліва — чиста геометрія, справа — матеріали, світло та Cycles.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Гасова лампа",lab_1_d:"Hard-surface модель з нуля: кожна деталь, дріт і шов. Потертий метал, скло та драматичне низьке світло.",lab_soft:"Софт",lab_stage:"Етапи",lab_1_stage:"Моделінг, матеріали, світло, рендер",
   lab_full:"Фінальний рендер",
+  lab_2_t:"Ліс · WW2",lab_2_d:"Перебивка для документального YouTube-ролика про Другу світову. Збірка сцени, обʼємний туман із променями, пил у світлі та каска як головний акцент.",lab_2_stage:"Збірка сцени, світло, обʼєми, рендер",
   sect_process:"Процес",title_process:"Одна людина —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачі між пʼятьма підрядниками: ідея, анімація та звук робляться в одних руках.",
   p1_t:"Розкадровка",p1_d:"Ідея, сценарій і кадри. Погоджуємо візуал до першого ключа.",
@@ -2297,35 +2326,36 @@ const SND = (function(){
 })();
 
 // 3D до/после
-{
-  const ba = document.getElementById('ba');
-  if (ba) {
-    const knob = ba.querySelector('.ba-knob');
-    let p = 50, drag = false;
-    const set = v => { p = Math.max(0, Math.min(100, v)); ba.style.setProperty('--p', p + '%'); knob.setAttribute('aria-valuenow', Math.round(p)); };
-    const fromX = x => { const r = ba.getBoundingClientRect(); set((x - r.left) / r.width * 100); };
-    ba.addEventListener('pointerdown', e => { drag = true; ba.classList.add('drag'); ba.setPointerCapture(e.pointerId); fromX(e.clientX); });
-    ba.addEventListener('pointermove', e => { if (drag) fromX(e.clientX); });
-    const up = () => { drag = false; ba.classList.remove('drag'); };
-    ba.addEventListener('pointerup', up); ba.addEventListener('pointercancel', up);
-    knob.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { set(p - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(p + 5); e.preventDefault(); } });
-    // подсказка: ползунок сам проезжает при первом показе
-    const hint = () => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('noanim')) return;
-      const keys = [[0,50],[700,22],[1500,78],[2200,50]], t0 = performance.now();
-      const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2;
-      const step = now => {
-        if (drag) return;
-        const t = now - t0; let i = keys.findIndex(k => k[0] > t);
-        if (i < 0) { set(50); return; }
-        const [ta, va] = keys[i-1], [tb, vb] = keys[i];
-        set(va + (vb - va) * ease((t - ta) / (tb - ta)));
-        requestAnimationFrame(step);
-      };
+document.querySelectorAll('.ba').forEach(ba => {
+  const knob = ba.querySelector('.ba-knob');
+  let p = 50, drag = false;
+  const set = v => { p = Math.max(0, Math.min(100, v)); ba.style.setProperty('--p', p + '%'); knob.setAttribute('aria-valuenow', Math.round(p)); };
+  const fromX = x => { const r = ba.getBoundingClientRect(); set((x - r.left) / r.width * 100); };
+  ba.addEventListener('pointerdown', e => { drag = true; ba.classList.add('drag'); ba.setPointerCapture(e.pointerId); fromX(e.clientX); });
+  ba.addEventListener('pointermove', e => { if (drag) fromX(e.clientX); });
+  const up = () => { drag = false; ba.classList.remove('drag'); };
+  ba.addEventListener('pointerup', up); ba.addEventListener('pointercancel', up);
+  knob.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { set(p - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(p + 5); e.preventDefault(); } });
+  // подсказка: ползунок сам проезжает при первом показе
+  const hint = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('noanim')) return;
+    const keys = [[0,50],[700,22],[1500,78],[2200,50]], t0 = performance.now();
+    const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2;
+    const step = now => {
+      if (drag) return;
+      const t = now - t0; let i = keys.findIndex(k => k[0] > t);
+      if (i < 0) { set(50); return; }
+      const [ta, va] = keys[i-1], [tb, vb] = keys[i];
+      set(va + (vb - va) * ease((t - ta) / (tb - ta)));
       requestAnimationFrame(step);
     };
-    new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(hint, 500); } }), {threshold:.5}).observe(ba);
-    const lb = document.getElementById('lb');
+    requestAnimationFrame(step);
+  };
+  new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(hint, 500); } }), {threshold:.5}).observe(ba);
+});
+{
+  const lb = document.getElementById('lb');
+  if (lb) {
     document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => { lb.querySelector('img').src = b.dataset.full; lb.showModal(); }));
     lb.addEventListener('click', () => lb.close());
   }
