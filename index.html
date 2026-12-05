@@ -657,6 +657,16 @@ footer{border-top:0}
 .modal.flip .v-box{transform:none}
 .reel{cursor:pointer}
 @media (hover:none),(max-width:720px){.snd{display:none}}
+/* лента «Процесса» — только горизонтально, колесо крутит страницу */
+@media (max-width:1100px){.steps{overflow-y:hidden;padding-top:12px;padding-bottom:22px}}
+/* портрет: голова всегда в кадре */
+.portrait img{object-position:50% 68%}
+@media (max-width:1100px){.portrait{min-height:0;height:min(62vw,620px)}}
+@media (max-width:720px){.portrait{height:auto;aspect-ratio:4/5}}
+/* инструменты — ровная сетка вместо рваного ряда */
+.toolkit .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.toolkit .chips span{display:flex;align-items:center;justify-content:center;text-align:center;height:44px;padding:0 10px;margin:0}
+@media (max-width:720px){.toolkit .chips{grid-template-columns:1fr 1fr}}
 /* «Работал с» */
 .clients{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;padding-bottom:clamp(34px,4vw,54px);margin-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--line)}
 .cl-label{color:var(--g4)}
