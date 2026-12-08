@@ -695,6 +695,7 @@ footer{border-top:0}
 @keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .lab-tabs{display:inline-flex;gap:4px;padding:4px;margin-bottom:clamp(26px,3.5vw,40px);border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.02)}
 .lab-tab{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:0;background:none;color:var(--g4);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:color .3s,background .3s}
+@media (max-width:440px){.lab-tabs{display:flex;max-width:100%}.lab-tab{flex:1 1 auto;justify-content:center;gap:6px;padding:10px 10px;font-size:13px}}
 .lab-tab .mono{font-size:10.5px;opacity:.7}
 .lab-tab:hover{color:var(--g6)}
 .lab-tab.on{background:var(--g6);color:#0e0e10}
@@ -946,6 +947,7 @@ footer{border-top:0}
     <div class="lab-tabs rv" role="tablist">
       <button class="lab-tab on" role="tab" aria-selected="true" aria-controls="lab-1"><span class="mono">01</span><span data-i18n="lab_tab_1">Object</span></button>
       <button class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-2"><span class="mono">02</span><span data-i18n="lab_tab_2">Scene</span></button>
+      <button class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-3"><span class="mono">03</span><span data-i18n="lab_tab_3">Animation</span></button>
     </div>
     <div class="lab-grid" id="lab-1" role="tabpanel">
       <figure class="ba rv" style="--p:50%">
@@ -955,7 +957,7 @@ footer{border-top:0}
         <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
       </figure>
       <div class="lab-info rv">
-        <span class="mono lab-n">01 / 02</span>
+        <span class="mono lab-n">01 / 03</span>
         <h3 data-i18n="lab_1_t">Kerosene lantern</h3>
         <p data-i18n="lab_1_d">Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.</p>
         <dl class="lab-meta">
@@ -973,7 +975,7 @@ footer{border-top:0}
         <div class="ba-line"><button class="ba-knob" role="slider" aria-label="Before / after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
       </figure>
       <div class="lab-info rv">
-        <span class="mono lab-n">02 / 02</span>
+        <span class="mono lab-n">02 / 03</span>
         <h3 data-i18n="lab_2_t">Forest · WW2</h3>
         <p data-i18n="lab_2_d">Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.</p>
         <dl class="lab-meta">
@@ -981,6 +983,20 @@ footer{border-top:0}
           <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="lab_2_stage">Scene assembly, light, volumetrics, render</dd></div>
         </dl>
         <button class="btn btn-ghost lab-full" data-full="lab-forest-final.jpg"><span data-i18n="lab_full">Final render</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="lab-grid wide" id="lab-3" role="tabpanel" hidden>
+      <figure class="ba lab-loop rv" style="--ar:16/9;cursor:default">
+        <video muted loop playsinline preload="none" poster="lab-anim.jpg" data-src="lab-anim.mp4"></video>
+      </figure>
+      <div class="lab-info rv">
+        <span class="mono lab-n">03 / 03</span>
+        <h3 data-i18n="anim_t">Documentary 3D</h3>
+        <p data-i18n="anim_d">3D cutaways for documentary YouTube videos about the Habsburgs and North Korea. The story is told through objects: a chess game, a shelf with propaganda, scales of power.</p>
+        <dl class="lab-meta">
+          <div><dt class="mono" data-i18n="lab_soft">Software</dt><dd>Blender</dd></div>
+          <div><dt class="mono" data-i18n="lab_stage">Stages</dt><dd data-i18n="anim_stage">Scene assembly, light, camera animation, render</dd></div>
+        </dl>
       </div>
     </div>
   </div>
@@ -1307,7 +1323,7 @@ en:{
   port_short_sterile1_t:"Plastic surgery clinic — Italy",port_short_sterile1_d:"Educational content. Typography, 3D tissue visuals, compositing.",
   port_short_sterile2_t:"Clinic — beauty line",port_short_sterile2_d:"Second visual system for the same client. Neon graphics, before and after.",
   title_lab:"Shape<br><span class='dim'>to render</span>",desc_lab:"Drag the handle: on the left — bare geometry, on the right — materials, light and Cycles.",nav_motion:"Motion",title_motion:"Raw<br><span class='dim'>→ final</span>",desc_motion:"Drag the handle: on the left — straight from the camera, on the right — what went into the video.",lab_before:"Clay",lab_after:"Render",lab_1_t:"Kerosene lantern",lab_1_d:"Hard-surface model built from scratch: every part, wire and seam. Worn metal, glass and dramatic low-key light.",lab_soft:"Software",lab_stage:"Stages",lab_1_stage:"Modeling, materials, light, render",
-  lab_full:"Final render",lab_raw:"Raw",lab_final:"Final",lab_watch:"Watch the video",lab_3_d:"Graphics for a car vlog: a listing mock-up with the price drop, an animated speedometer, cash and a meme insert with the hands. Motion in After Effects, edit and sound in Premiere Pro.",lab_3_stage:"Motion graphics, compositing, edit, sound design",lab_tab_1:"Object",lab_tab_2:"Scene",
+  lab_full:"Final render",lab_tab_3:"Animation",anim_t:"Documentary 3D",anim_d:"3D cutaways for documentary YouTube videos about the Habsburgs and North Korea. The story is told through objects: a chess game, a shelf with propaganda, scales of power.",anim_stage:"Scene assembly, light, camera animation, render",lab_raw:"Raw",lab_final:"Final",lab_watch:"Watch the video",lab_3_d:"Graphics for a car vlog: a listing mock-up with the price drop, an animated speedometer, cash and a meme insert with the hands. Motion in After Effects, edit and sound in Premiere Pro.",lab_3_stage:"Motion graphics, compositing, edit, sound design",lab_tab_1:"Object",lab_tab_2:"Scene",
   lab_2_t:"Forest · WW2",lab_2_d:"Cutaway shot for a WW2 documentary on YouTube. Scene assembly, volumetric fog with god rays, dust in the light and a helmet as the focal point.",lab_2_stage:"Scene assembly, light, volumetrics, render",
   sect_process:"Process",title_process:"One person,<br><span class='dim'>full pipeline</span>",
   desc_process:"No hand-offs between five contractors: the idea, the animation and the sound come from one place.",
@@ -1363,7 +1379,7 @@ ru:{
   port_short_sterile1_t:"Клиника пластической хирургии — Италия",port_short_sterile1_d:"Образовательный контент. Типографика, 3D-визуализация тканей, композитинг.",
   port_short_sterile2_t:"Клиника — бьюти-линия",port_short_sterile2_d:"Вторая визуальная система того же клиента. Неоновая графика, до и после.",
   title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потяни ползунок: слева — чистая геометрия, справа — материалы, свет и Cycles.",nav_motion:"Моушн",title_motion:"Исходник<br><span class='dim'>→ финал</span>",desc_motion:"Потяни ползунок: слева — как снято на камеру, справа — что ушло в ролик.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Керосиновая лампа",lab_1_d:"Hard-surface модель с нуля: каждая деталь, проволока и шов. Потёртый металл, стекло и драматичный низкий свет.",lab_soft:"Софт",lab_stage:"Этапы",lab_1_stage:"Моделинг, материалы, свет, рендер",
-  lab_full:"Финальный рендер",lab_raw:"Исходник",lab_final:"Финал",lab_watch:"Смотреть ролик",lab_3_d:"Графика для автовлога: мокап объявления со снижением цены, анимированный спидометр, деньги и мемная вставка с руками. Моушн в After Effects, монтаж и звук — в Premiere Pro.",lab_3_stage:"Моушн-графика, композ, монтаж, саунд-дизайн",lab_tab_1:"Объект",lab_tab_2:"Сцена",
+  lab_full:"Финальный рендер",lab_tab_3:"Анимация",anim_t:"Документальное 3D",anim_d:"3D-перебивки для документальных YouTube-роликов о Габсбургах и КНДР. История рассказана через предметы: шахматная партия, полка с пропагандой, весы власти.",anim_stage:"Сборка сцены, свет, анимация камеры, рендер",lab_raw:"Исходник",lab_final:"Финал",lab_watch:"Смотреть ролик",lab_3_d:"Графика для автовлога: мокап объявления со снижением цены, анимированный спидометр, деньги и мемная вставка с руками. Моушн в After Effects, монтаж и звук — в Premiere Pro.",lab_3_stage:"Моушн-графика, композ, монтаж, саунд-дизайн",lab_tab_1:"Объект",lab_tab_2:"Сцена",
   lab_2_t:"Лес · WW2",lab_2_d:"Перебивка для документального YouTube-ролика о Второй мировой. Сборка сцены, объёмный туман с лучами, пыль в свете и каска как главный акцент.",lab_2_stage:"Сборка сцены, свет, объёмы, рендер",
   sect_process:"Процесс",title_process:"Один человек —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачи между пятью подрядчиками: идея, анимация и звук делаются в одних руках.",
@@ -1419,7 +1435,7 @@ uk:{
   port_short_sterile1_t:"Клініка пластичної хірургії — Італія",port_short_sterile1_d:"Освітній контент. Типографіка, 3D-візуалізація тканин, композитинг.",
   port_short_sterile2_t:"Клініка — бʼюті-лінія",port_short_sterile2_d:"Друга візуальна система того ж клієнта. Неонова графіка, до і після.",
   title_lab:"Форма<br><span class='dim'>→ рендер</span>",desc_lab:"Потягни повзунок: зліва — чиста геометрія, справа — матеріали, світло та Cycles.",nav_motion:"Моушн",title_motion:"Вихідник<br><span class='dim'>→ фінал</span>",desc_motion:"Потягни повзунок: зліва — як знято на камеру, справа — що пішло в ролик.",lab_before:"Форма",lab_after:"Рендер",lab_1_t:"Гасова лампа",lab_1_d:"Hard-surface модель з нуля: кожна деталь, дріт і шов. Потертий метал, скло та драматичне низьке світло.",lab_soft:"Софт",lab_stage:"Етапи",lab_1_stage:"Моделінг, матеріали, світло, рендер",
-  lab_full:"Фінальний рендер",lab_raw:"Вихідник",lab_final:"Фінал",lab_watch:"Дивитися ролик",lab_3_d:"Графіка для автовлогу: мокап оголошення зі зниженням ціни, анімований спідометр, гроші та мемна вставка з руками. Моушн в After Effects, монтаж і звук — у Premiere Pro.",lab_3_stage:"Моушн-графіка, композ, монтаж, саунд-дизайн",lab_tab_1:"Обʼєкт",lab_tab_2:"Сцена",
+  lab_full:"Фінальний рендер",lab_tab_3:"Анімація",anim_t:"Документальне 3D",anim_d:"3D-перебивки для документальних YouTube-роликів про Габсбургів і КНДР. Історія розказана через предмети: шахова партія, полиця з пропагандою, терези влади.",anim_stage:"Збірка сцени, світло, анімація камери, рендер",lab_raw:"Вихідник",lab_final:"Фінал",lab_watch:"Дивитися ролик",lab_3_d:"Графіка для автовлогу: мокап оголошення зі зниженням ціни, анімований спідометр, гроші та мемна вставка з руками. Моушн в After Effects, монтаж і звук — у Premiere Pro.",lab_3_stage:"Моушн-графіка, композ, монтаж, саунд-дизайн",lab_tab_1:"Обʼєкт",lab_tab_2:"Сцена",
   lab_2_t:"Ліс · WW2",lab_2_d:"Перебивка для документального YouTube-ролика про Другу світову. Збірка сцени, обʼємний туман із променями, пил у світлі та каска як головний акцент.",lab_2_stage:"Збірка сцени, світло, обʼєми, рендер",
   sect_process:"Процес",title_process:"Одна людина —<br><span class='dim'>весь пайплайн</span>",
   desc_process:"Без передачі між пʼятьма підрядниками: ідея, анімація та звук робляться в одних руках.",
@@ -2338,7 +2354,7 @@ const SND = (function(){
 })();
 
 // 3D до/после
-document.querySelectorAll('.ba').forEach(ba => {
+document.querySelectorAll('.ba:not(.lab-loop)').forEach(ba => {
   const knob = ba.querySelector('.ba-knob');
   let p = 50, drag = false;
   const set = v => { p = Math.max(0, Math.min(100, v)); ba.style.setProperty('--p', p + '%'); knob.setAttribute('aria-valuenow', Math.round(p)); };
@@ -2400,6 +2416,22 @@ document.querySelectorAll('.ba').forEach(ba => {
     lb.addEventListener('click', () => lb.close());
   }
 }
+// 3D-анимация: играет только когда вкладка открыта и блок на экране
+{
+  const lv = document.querySelector('.lab-loop video');
+  if (lv) {
+    let on = false;
+    const upd = () => {
+      if (on && !lv.closest('[hidden]')) {
+        if (lv.readyState === 0 && lv.preload !== 'auto') { lv.preload = 'auto'; if (!lv.getAttribute('src')) lv.src = lv.dataset.src; lv.load(); }
+        lv.play().catch(() => {});
+      } else lv.pause();
+    };
+    new IntersectionObserver(es => { on = es[0].isIntersecting; upd(); }, {threshold:.25}).observe(lv.closest('figure'));
+    document.querySelectorAll('.lab-tab').forEach(t => t.addEventListener('click', () => setTimeout(upd, 0)));
+  }
+}
+
 // аналитика: события
 {
   const gc = (name, title) => { try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: name, title: title || name, event: true}); } catch (e) {} };
@@ -2415,7 +2447,7 @@ document.querySelectorAll('.ba').forEach(ba => {
     if (h.includes('youtube.com/watch') && a.closest('#motion')) return gc('motion-watch-video');
     if (a.matches('[data-lang]')) return gc('lang-' + a.dataset.lang);
   }, true);
-  document.querySelectorAll('.ba').forEach(ba => {
+  document.querySelectorAll('.ba:not(.lab-loop)').forEach(ba => {
     const id = ba.closest('#motion') ? 'motion' : (ba.closest('.lab-grid') || {}).id || 'lab';
     ba.addEventListener('pointerdown', () => gc('slider-' + id), {once: true});
   });
